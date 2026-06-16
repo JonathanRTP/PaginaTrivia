@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trivia Game</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- =============================================
+       PANTALLA 1 — CONFIGURACIÓN
+       El usuario elige categoría y dificultad
+       antes de empezar el juego.
+       ============================================= -->
+  <div class="pantalla" id="pantalla-config">
+    <div class="card">
+      <h1 class="titulo">🧠 Trivia</h1>
+      <p class="subtitulo">Pon a prueba tu conocimiento</p>
+
+      <!-- Selector de categoría -->
+      <div class="campo">
+        <label class="campo__label">Categoría</label>
+        <select class="campo__select" id="categoria">
+          <option value="9">🌍 Conocimiento General</option>
+          <option value="21">🎮 Videojuegos</option>
+          <option value="23">📜 Historia</option>
+          <option value="17">🔬 Ciencia y Naturaleza</option>
+          <option value="11">🎬 Películas</option>
+          <option value="12">🎵 Música</option>
+          <option value="18">💻 Computación</option>
+          <option value="14">📺 Televisión</option>
+          <option value="15">🎲 Videojuegos</option>
+          <option value="27">🐾 Animales</option>
+        </select>
+      </div>
+
+      <!-- Selector de dificultad -->
+      <div class="campo">
+        <label class="campo__label">Dificultad</label>
+        <div class="dificultad-btns">
+          <!-- Cada botón tiene data-valor para leerlo desde JS -->
+          <button class="dificultad-btn activo" data-valor="easy">😊 Fácil</button>
+          <button class="dificultad-btn" data-valor="medium">😐 Media</button>
+          <button class="dificultad-btn" data-valor="hard">😤 Difícil</button>
+        </div>
+      </div>
+
+      <!-- Selector de cantidad de preguntas -->
+      <div class="campo">
+        <label class="campo__label">Preguntas: <span id="cant-label">10</span></label>
+        <!-- input range: slider de 5 a 20 preguntas -->
+        <input type="range" id="cantidad" min="5" max="20" value="10" class="slider" />
+      </div>
+
+      <button class="btn-primary" id="btn-iniciar">¡Jugar! 🚀</button>
+    </div>
+  </div>
+
+
+  <!-- =============================================
+       PANTALLA 2 — JUEGO
+       Muestra cada pregunta con sus opciones.
+       ============================================= -->
+  <div class="pantalla oculto" id="pantalla-juego">
+    <div class="card">
+
+      <!-- Barra de progreso y puntaje -->
+      <div class="hud">
+        <span id="progreso-texto">Pregunta 1 de 10</span>
+        <span id="puntaje-texto">⭐ 0</span>
+      </div>
+
+      <!-- Barra de progreso visual -->
+      <div class="barra-progreso">
+        <div class="barra-progreso__relleno" id="barra-relleno"></div>
+      </div>
+
+      <!-- Temporizador -->
+      <div class="temporizador" id="temporizador">15</div>
+
+      <!-- Texto de la pregunta -->
+      <p class="pregunta" id="pregunta-texto"></p>
+
+      <!-- Contenedor de opciones de respuesta -->
+      <div class="opciones" id="opciones"></div>
+
+      <!-- Botón para pasar a la siguiente pregunta (oculto hasta responder) -->
+      <button class="btn-primary oculto" id="btn-siguiente">Siguiente →</button>
+
+    </div>
+  </div>
+
+
+  <!-- =============================================
+       PANTALLA 3 — RESULTADO FINAL
+       Muestra el puntaje y permite reiniciar.
+       ============================================= -->
+  <div class="pantalla oculto" id="pantalla-resultado">
+    <div class="card">
+      <div class="resultado-emoji" id="resultado-emoji">🏆</div>
+      <h2 class="resultado-titulo" id="resultado-titulo">¡Excelente!</h2>
+      <p class="resultado-puntaje" id="resultado-puntaje">8 / 10 correctas</p>
+      <p class="resultado-porcentaje" id="resultado-porcentaje">80%</p>
+
+      <!-- Resumen de respuestas -->
+      <div class="resumen" id="resumen"></div>
+
+      <div class="resultado-btns">
+        <button class="btn-primary" id="btn-reiniciar">🔄 Jugar de nuevo</button>
+        <button class="btn-secondary" id="btn-config">⚙️ Cambiar config</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

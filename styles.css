@@ -1,0 +1,340 @@
+/* ================================================
+   TRIVIA GAME — styles.css
+   ================================================ */
+
+
+/* --- VARIABLES --- */
+:root {
+  --fondo:      #0f0f1a;
+  --card:       #1a1a2e;
+  --borde:      #2a2a4a;
+  --acento:     #7c3aed;        /* violeta */
+  --acento2:    #00e5a0;        /* verde neón */
+  --correcto:   #22c55e;
+  --incorrecto: #ef4444;
+  --texto:      #e8e8f0;
+  --opaco:      #6b6b8a;
+}
+
+/* --- RESET --- */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  background-color: var(--fondo);
+  color: var(--texto);
+  font-family: 'Segoe UI', sans-serif;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1rem;
+  /* Fondo con patrón de puntos decorativo */
+  background-image: radial-gradient(circle, #ffffff08 1px, transparent 1px);
+  background-size: 30px 30px;
+}
+
+
+/* --- PANTALLAS ---
+   Solo se muestra la pantalla activa.
+   .oculto la esconde completamente. */
+.pantalla {
+  width: 100%;
+  max-width: 580px;
+  animation: fadeIn 0.4s ease;  /* entrada suave */
+}
+
+.oculto { display: none !important; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+
+/* --- CARD --- */
+.card {
+  background-color: var(--card);
+  border: 1px solid var(--borde);
+  border-radius: 20px;
+  padding: 2rem;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+}
+
+
+/* --- TÍTULOS --- */
+.titulo {
+  font-size: clamp(2rem, 6vw, 3rem);
+  font-weight: 800;
+  text-align: center;
+  background: linear-gradient(135deg, var(--acento), var(--acento2));
+  /* clip-path en texto: aplica el gradiente al texto */
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.subtitulo {
+  text-align: center;
+  color: var(--opaco);
+  margin-bottom: 2rem;
+  font-size: 0.95rem;
+}
+
+
+/* --- CAMPOS DE CONFIGURACIÓN --- */
+.campo {
+  margin-bottom: 1.5rem;
+}
+
+.campo__label {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--acento2);
+  margin-bottom: 0.5rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.campo__select {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  background-color: var(--fondo);
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+  color: var(--texto);
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+
+.campo__select:focus {
+  outline: none;
+  border-color: var(--acento);
+}
+
+
+/* --- BOTONES DE DIFICULTAD (BEM) ---
+   .dificultad-btns     → contenedor flex
+   .dificultad-btn      → botón base
+   .dificultad-btn.activo → modificador de estado */
+.dificultad-btns {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.dificultad-btn {
+  flex: 1;
+  padding: 0.6rem;
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--opaco);
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: all 0.2s ease;
+}
+
+.dificultad-btn.activo {
+  border-color: var(--acento);
+  color: var(--texto);
+  background-color: rgba(124, 58, 237, 0.15);
+}
+
+.dificultad-btn:hover { border-color: var(--acento); color: var(--texto); }
+
+
+/* --- SLIDER --- */
+.slider {
+  width: 100%;
+  accent-color: var(--acento);  /* color del thumb y track */
+  margin-top: 0.5rem;
+  cursor: pointer;
+}
+
+
+/* --- BOTONES PRINCIPALES --- */
+.btn-primary {
+  width: 100%;
+  padding: 0.9rem;
+  margin-top: 1rem;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--acento), #5b21b6);
+  color: white;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(124,58,237,0.4);
+}
+
+.btn-secondary {
+  width: 100%;
+  padding: 0.9rem;
+  margin-top: 0.5rem;
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+  background: transparent;
+  color: var(--opaco);
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-secondary:hover { border-color: var(--acento2); color: var(--texto); }
+
+
+/* --- HUD (progreso y puntaje) --- */
+.hud {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.75rem;
+  font-size: 0.85rem;
+  color: var(--opaco);
+}
+
+#puntaje-texto { color: var(--acento2); font-weight: 700; }
+
+
+/* --- BARRA DE PROGRESO --- */
+.barra-progreso {
+  height: 6px;
+  background-color: var(--borde);
+  border-radius: 100px;
+  margin-bottom: 1.5rem;
+  overflow: hidden;
+}
+
+.barra-progreso__relleno {
+  height: 100%;
+  background: linear-gradient(90deg, var(--acento), var(--acento2));
+  border-radius: 100px;
+  /* transition suave al crecer la barra */
+  transition: width 0.5s ease;
+  width: 0%;
+}
+
+
+/* --- TEMPORIZADOR ---
+   Cambia de color según el tiempo restante
+   (verde → amarillo → rojo) vía JS */
+.temporizador {
+  font-size: 2.5rem;
+  font-weight: 800;
+  text-align: center;
+  margin-bottom: 1rem;
+  color: var(--acento2);
+  transition: color 0.3s;
+}
+
+.temporizador.urgente  { color: #ef4444; animation: pulsar 0.5s ease infinite alternate; }
+.temporizador.advertencia { color: #f59e0b; }
+
+@keyframes pulsar {
+  from { transform: scale(1); }
+  to   { transform: scale(1.1); }
+}
+
+
+/* --- PREGUNTA --- */
+.pregunta {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  text-align: center;
+  margin-bottom: 1.5rem;
+  min-height: 60px;
+}
+
+
+/* --- OPCIONES DE RESPUESTA --- */
+.opciones {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+}
+
+/* Cada botón de opción */
+.opcion {
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+  background: transparent;
+  color: var(--texto);
+  font-size: 0.95rem;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.opcion:hover:not(:disabled) {
+  border-color: var(--acento);
+  background-color: rgba(124,58,237,0.1);
+}
+
+/* Estados después de responder */
+.opcion.correcta {
+  border-color: var(--correcto);
+  background-color: rgba(34, 197, 94, 0.15);
+  color: var(--correcto);
+}
+
+.opcion.incorrecta {
+  border-color: var(--incorrecto);
+  background-color: rgba(239, 68, 68, 0.15);
+  color: var(--incorrecto);
+}
+
+.opcion:disabled { cursor: default; }
+
+
+/* --- RESULTADO FINAL --- */
+.resultado-emoji    { font-size: 4rem; text-align: center; margin-bottom: 0.5rem; }
+.resultado-titulo   { font-size: 1.8rem; font-weight: 800; text-align: center; }
+.resultado-puntaje  { text-align: center; color: var(--opaco); margin: 0.5rem 0; }
+.resultado-porcentaje {
+  font-size: 3rem;
+  font-weight: 800;
+  text-align: center;
+  background: linear-gradient(135deg, var(--acento), var(--acento2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 1.5rem;
+}
+
+.resultado-btns { display: flex; flex-direction: column; gap: 0.5rem; }
+
+
+/* --- RESUMEN DE RESPUESTAS --- */
+.resumen {
+  max-height: 200px;
+  overflow-y: auto;         /* scroll si hay muchas preguntas */
+  margin-bottom: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.resumen-item {
+  font-size: 0.8rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.resumen-item.ok    { background: rgba(34,197,94,0.1);  color: var(--correcto); }
+.resumen-item.fail  { background: rgba(239,68,68,0.1);  color: var(--incorrecto); }
+
+
+/* --- RESPONSIVE --- */
+@media (max-width: 480px) {
+  .card { padding: 1.5rem 1rem; }
+  .dificultad-btns { flex-direction: column; }
+}
