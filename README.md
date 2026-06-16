@@ -115,4 +115,4 @@ https://opentdb.com/api.php?amount=10&category=21&difficulty=easy&type=multiple
 
 ## 👤 Autor
 
-**Jonathan Restrepo** — [github.com/tu-usuario](https://github.com/JonathanRTP)
+**Jonathan Restrepo** — [github.com/JonathanRTP](https://github.com/JonathanRTP)
